@@ -191,7 +191,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: e9299e6ef4a663640855cb5543acfcbc, type: 2}
+  - {fileID: 2100000, guid: 18d97549b0c829a4189c539ef575c4a1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -233,7 +233,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0, z: 0}
-  m_LocalScale: {x: 20, y: 20, z: 20}
+  m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -451,10 +451,11 @@ MonoBehaviour:
   _playerModel: {fileID: 2095277357}
   _playerRigidbody: {fileID: 1569433021}
   _playerCollider: {fileID: 1486232142}
-  _speed: 10
-  _SprintSpeed: 20
-  _jumpForce: 10
-  _dashForce: 40
+  _speed: 30
+  _SprintSpeed: 60
+  _jumpForce: 20
+  _SlamForce: 100
+  _dashForce: 60
   _dashDuration: 0.2
   _dashCooldown: 1
   _groundLayers:
@@ -1228,6 +1229,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Constraints
       value: 112
+      objectReference: {fileID: 0}
+    - target: {fileID: 8697337678990912627, guid: 3fe906de73df0164f9d35158c5fc3f30,
+        type: 3}
+      propertyPath: m_CollisionDetection
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2979834461633359513, guid: 3fe906de73df0164f9d35158c5fc3f30, type: 3}

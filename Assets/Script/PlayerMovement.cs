@@ -16,6 +16,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float _speed;
     [SerializeField] float _SprintSpeed;
     [SerializeField] float _jumpForce;
+    [SerializeField] private float _SlamForce;
     [SerializeField] float _dashForce;
     [SerializeField] float _dashDuration;
     [SerializeField] float _dashCooldown;
@@ -35,7 +36,8 @@ public class PlayerMovement : MonoBehaviour
     bool _canDash = true;
     private bool _isSprinting = false;
     private bool ForceMove = false;
-
+    private float StoredForce = 0;
+    
     public float Speed
     {
         get => _speed;
@@ -93,13 +95,13 @@ public class PlayerMovement : MonoBehaviour
         if (!_isSprinting) transform.root.Translate(directionFinale * (_speed * Time.deltaTime),Space.World);
         else  transform.root.Translate(directionFinale * (_SprintSpeed * Time.deltaTime),Space.World);
     }
-
-
+     
      public void CheckInputs(Vector3 directionFinale)
      {
          CheckForSprint();
          CheckForDash(directionFinale);
          CheckForJump();
+         CheckForSlam();
     }
 
      public void CheckForSprint()
@@ -112,7 +114,16 @@ public class PlayerMovement : MonoBehaviour
     {
         if (_inputController.jumpPressed && _isGrounded)
         {
-            _playerRigidbody.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
+            _playerRigidbody.AddForce(Vector3.up * (_jumpForce + StoredForce), ForceMode.Impulse);
+        }
+    }
+    
+    void CheckForSlam()
+    {
+        if (_inputController.CrouchPressed && !_isGrounded)
+        {
+            _playerRigidbody.AddForce(Vector3.down * _SlamForce, ForceMode.Impulse);
+            KeepSlamForce();
         }
     }
 
@@ -144,6 +155,13 @@ public class PlayerMovement : MonoBehaviour
             StartCoroutine(Dash(finalDirection));
             StartCoroutine(DashCooldownRoutine());
         }
+    }
+
+    private IEnumerator KeepSlamForce()
+    {
+        StoredForce = _SlamForce;
+        yield return new WaitForSeconds(10f);
+        StoredForce = 0f;
     }
 
     private IEnumerator Dash(Vector3  finalDirection)
