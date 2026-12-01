@@ -1,10 +1,13 @@
 using UnityEngine;
+using UnityEngine.Animations;
 using UnityEngine.InputSystem;
 
 public class InputController : MonoBehaviour
 {
     [SerializeField] InputActionReference _moveInput;
     [SerializeField] InputActionReference _lookInput;
+    [SerializeField] InputActionReference _ScrollUpInput;
+    [SerializeField] InputActionReference _ScrollDownInput;
     [SerializeField] InputActionReference _jumpInput;
     [SerializeField] InputActionReference _CrouchInput;
     [SerializeField] InputActionReference _attackInput;
@@ -15,6 +18,9 @@ public class InputController : MonoBehaviour
     
     public Vector2 moveDirection => _moveInput.action.ReadValue<Vector2>();
     public Vector2 lookDirection => _lookInput.action.ReadValue<Vector2>();
+    public float ScrollUpValue => _ScrollUpInput.action.ReadValue<float>();
+    public float ScrollDownValue => _ScrollDownInput.action.ReadValue<float>();
+    public float ScrollAxis => _ScrollUpInput.action.ReadValue<float>() - _ScrollDownInput.action.ReadValue<float>();
     public bool jumpPressed => _jumpInput.action.WasPressedThisFrame();
     public bool CrouchPressed => _CrouchInput.action.WasPressedThisFrame();
     public bool attackPressed => _attackInput.action.WasPressedThisFrame();
