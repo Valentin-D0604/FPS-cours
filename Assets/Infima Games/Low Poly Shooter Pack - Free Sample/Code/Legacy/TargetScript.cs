@@ -50,6 +50,10 @@ public class TargetScript : MonoBehaviour {
 		}
 	}
 
+	public void Hit()
+	{
+		isHit = true;
+	}
 	//Time before the target pops back up
 	private IEnumerator DelayTimer () {
 		//Wait for random amount of time

@@ -11,6 +11,7 @@ public class InputController : MonoBehaviour
     [SerializeField] InputActionReference _jumpInput;
     [SerializeField] InputActionReference _CrouchInput;
     [SerializeField] InputActionReference _attackInput;
+    [SerializeField] InputActionReference _ReloadInput;
     [SerializeField] InputActionReference _SecondaryInput;
     [SerializeField] InputActionReference _InteractInput;
     [SerializeField] InputActionReference _SprintInput;
@@ -25,6 +26,7 @@ public class InputController : MonoBehaviour
     public bool CrouchPressed => _CrouchInput.action.WasPressedThisFrame();
     public bool attackPressed => _attackInput.action.WasPressedThisFrame();
     public bool ZoomPressed => _SecondaryInput.action.IsPressed();
+    public bool ReloadPressed => _ReloadInput.action.WasPressedThisFrame();
     public bool attackHeld => _attackInput.action.IsPressed();
     public bool SecondaryHeld => _SecondaryInput.action.IsPressed();
     public bool InteractPressed => _InteractInput.action.WasPressedThisFrame();
