@@ -86,11 +86,10 @@ public class WeaponGunScript : WeaponScript
          animator.Play(stateName, 0, 0.0f);
         
         _currentAmmo = Mathf.Clamp(_currentAmmo - 1, 0,_maxAmmo);
-        Debug.Log(_currentAmmo);
         ShootParticle.Play();
 
         GameObject ammo = Instantiate(AmmoPrefab, shootPos.position, shootPos.rotation);
-
+        ammo.GetComponent<Munition>().damage = Damage;
         Rigidbody rb = ammo.GetComponent<Rigidbody>();
         if (rb != null)
         {

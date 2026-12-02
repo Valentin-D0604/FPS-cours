@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class WeaponScript : MonoBehaviour
 {
-    [SerializeField] private string name;
+    [SerializeField] public string WeaponName;
     [SerializeField] protected int _maxAmmo;
     [SerializeField] protected float MaxDistance;
     [SerializeField] protected float Damage;
@@ -14,7 +14,7 @@ public class WeaponScript : MonoBehaviour
     [SerializeField] protected GameObject Holder;
     [SerializeField] private TMP_Text AmmoText;
 
-public RuntimeAnimatorController GetAnimatorController() => controller;
+    public RuntimeAnimatorController GetAnimatorController() => controller;
     protected int _currentAmmo;
     
     protected bool HasAmmunition() => _currentAmmo > 0;

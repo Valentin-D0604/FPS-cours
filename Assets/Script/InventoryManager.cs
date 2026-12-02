@@ -1,9 +1,11 @@
+using TMPro;
 using UnityEngine;
 
 public class InventoryManager : MonoBehaviour
 {
     private WeaponScript[] weapons;
     public WeaponScript equipped;
+    [SerializeField] private UIManager _uiManager;
     private int Index = -1;
     
     public int GetIndex() => Index;
@@ -39,6 +41,7 @@ public class InventoryManager : MonoBehaviour
         equipped.gameObject.SetActive(true);
 
         equipped.RedrawAmmotext();
+        _uiManager.ChangeImage(equipped.WeaponName);
         return equipped;
     }
     

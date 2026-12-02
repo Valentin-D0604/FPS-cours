@@ -82,16 +82,15 @@ public class WeaponARScript : WeaponScript
         animator.Play(stateName, 0, 0.0f);
         
         _currentAmmo = Mathf.Clamp(_currentAmmo - 1, 0,_maxAmmo);
-        Debug.Log(_currentAmmo);
         ShootParticle.Play();
 
         Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
 
         if (Physics.Raycast(ray, out RaycastHit hit, MaxDistance))
         {
-            if (hit.transform.gameObject.GetComponentInChildren<TargetScript>())
+            if (hit.transform.gameObject.GetComponentInChildren<DummyScript>())
             {
-                hit.transform.gameObject.GetComponentInChildren<TargetScript>().isHit = true;
+                hit.transform.gameObject.GetComponentInChildren<DummyScript>().Damage(this.Damage);
             }
         } else
         {
