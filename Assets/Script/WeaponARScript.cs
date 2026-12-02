@@ -1,40 +1,77 @@
 using UnityEngine;
 
-public class WeaponARScript : MonoBehaviour
+public class WeaponARScript : WeaponScript
 {
-    [SerializeField] private int _maxAmmo;
     [SerializeField] private Animator animator;
     [SerializeField] private ParticleSystem ShootParticle;
-    [SerializeField] private float MaxDistance;
-    [SerializeField] private float Damage;
     [SerializeField] private InputController inputs;
-    private int _currentAmmo;
-    
-    void Start()
-    {
-     _currentAmmo = _maxAmmo;   
-    }
+
+    [Header("Reload")]
+    [SerializeField] private Animator characterAnimator;
+    [SerializeField] private string characterActionsLayer = "Layer Actions";
+    [SerializeField] private string reloadState = "Reload";
+    [SerializeField] private string reloadEmptyState = "Reload Empty";
+
+    [Header("Casing")]
+    [SerializeField] private GameObject prefabCasing;
+    [SerializeField] private Transform socketEjection;
+
+    private bool _isReloading;
 
     void Update()
     {
-        if (inputs.attackPressed || inputs.attackHeld) Fire();
+        if (inventory.equipped != this) return;
+        if (inputs.attackPressed) Fire();
         if (inputs.ReloadPressed) Reload();
     }
 
-    private bool HasAmmunition()
+    private void OnDisable()
     {
-        return _currentAmmo > 0;
+        _isReloading = false;
     }
     
-    public void Reload()
+    public override void Reload()
     {
-        //Play Reload Animation.
-        animator.Play(HasAmmunition() ? "Reload" : "Reload Empty", 0, 0.0f);
-        _currentAmmo = _maxAmmo;   
+        if (_isReloading || _currentAmmo >= _maxAmmo) return;
+
+        _isReloading = true;
+        PlayAnimation(HasAmmunition() ? reloadState : reloadEmptyState);
     }
 
-    public void Fire()
+    private void PlayAnimation(string stateName)
     {
+        if (animator != null) animator.Play(stateName, 0, 0.0f);
+
+        if (characterAnimator != null)
+        {
+            int layer = characterAnimator.GetLayerIndex(characterActionsLayer);
+            characterAnimator.Play(stateName, layer, 0.0f);
+        }
+    }
+
+    #region Animation Events
+    private void OnAmmunitionFill(int amount = 0)
+    {
+        _currentAmmo = amount != 0 ? Mathf.Clamp(_currentAmmo + amount, 0, _maxAmmo) : _maxAmmo;
+    }
+
+    private void OnAnimationEndedReload()
+    {
+        _isReloading = false;
+        RedrawAmmotext();
+    }
+
+    private void OnEjectCasing()
+    {
+        if (prefabCasing != null && socketEjection != null)
+            Instantiate(prefabCasing, socketEjection.position, socketEjection.rotation);
+    }
+    #endregion
+
+    public override void Fire()
+    {
+        if (_isReloading) return;
+
         if (_currentAmmo <= 0)
         {
             Reload();
@@ -61,6 +98,6 @@ public class WeaponARScript : MonoBehaviour
             Debug.DrawRay(ray.origin, ray.direction * MaxDistance, Color.red);
         }
         
-
+        RedrawAmmotext();
     }
 }

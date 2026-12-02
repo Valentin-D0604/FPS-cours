@@ -16,7 +16,7 @@ public class PlayerAnimator : MonoBehaviour
     private static readonly int HashAimingAlpha = Animator.StringToHash("Aiming");
     private static readonly int HashMovement = Animator.StringToHash("Movement");
 
-    private InfimaGames.LowPolyShooterPack.WeaponBehaviour equippedWeapon;
+    private WeaponScript equippedWeapon;
 
     private bool holstered;
     private bool holstering;
@@ -56,7 +56,7 @@ public class PlayerAnimator : MonoBehaviour
 
     public void RefreshWeaponSetup()
     {
-        if (Inventory == null)return;
+        if (Inventory == null) return;
         
         if (characterAnimator == null) return;
         

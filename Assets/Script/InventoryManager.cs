@@ -2,25 +2,25 @@ using UnityEngine;
 
 public class InventoryManager : MonoBehaviour
 {
-    private InfimaGames.LowPolyShooterPack.WeaponBehaviour[] weapons;
-    private InfimaGames.LowPolyShooterPack.WeaponBehaviour equipped;
+    private WeaponScript[] weapons;
+    public WeaponScript equipped;
     private int Index = -1;
     
     public int GetIndex() => Index;
-    public InfimaGames.LowPolyShooterPack.WeaponBehaviour GetEquipped() => equipped;
+    public WeaponScript GetEquipped() => equipped;
     
     public void Init(int StartingWeapon = 0)
     {
         GameObject parent = transform.root.gameObject;
-        weapons = parent.GetComponentsInChildren<InfimaGames.LowPolyShooterPack.WeaponBehaviour>(true);
+        weapons = parent.GetComponentsInChildren<WeaponScript>(true);
             
-        foreach (InfimaGames.LowPolyShooterPack.WeaponBehaviour weapon in weapons)
+        foreach (WeaponScript weapon in weapons)
             weapon.gameObject.SetActive(false);
         
         Equip(StartingWeapon);
     }
     
-    public InfimaGames.LowPolyShooterPack.WeaponBehaviour Equip(int index)
+    public WeaponScript Equip(int index)
     {
         if (weapons == null)
             return equipped;
@@ -38,6 +38,7 @@ public class InventoryManager : MonoBehaviour
         equipped = weapons[Index];
         equipped.gameObject.SetActive(true);
 
+        equipped.RedrawAmmotext();
         return equipped;
     }
     
