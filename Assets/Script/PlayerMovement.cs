@@ -17,6 +17,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float _SprintSpeed;
     [SerializeField] float _jumpForce;
     [SerializeField] private float _SlamForce;
+    [SerializeField] float _slamForceDuration = 2f;
     [SerializeField] float _dashForce;
     [SerializeField] float _dashDuration;
     [SerializeField] float _dashCooldown;
@@ -37,6 +38,7 @@ public class PlayerMovement : MonoBehaviour
     private bool _isSprinting = false;
     private bool ForceMove = false;
     private float StoredForce = 0;
+    private Coroutine _storedForceRoutine;
     
     public float Speed
     {
@@ -115,6 +117,13 @@ public class PlayerMovement : MonoBehaviour
         if (_inputController.jumpPressed && _isGrounded)
         {
             _playerRigidbody.AddForce(Vector3.up * (_jumpForce + StoredForce), ForceMode.Impulse);
+
+            if (_storedForceRoutine != null)
+            {
+                StopCoroutine(_storedForceRoutine);
+                _storedForceRoutine = null;
+            }
+            StoredForce = 0f;
         }
     }
     
@@ -123,7 +132,11 @@ public class PlayerMovement : MonoBehaviour
         if (_inputController.CrouchPressed && !_isGrounded)
         {
             _playerRigidbody.AddForce(Vector3.down * _SlamForce, ForceMode.Impulse);
-            KeepSlamForce();
+
+            // Un IEnumerator doit être lancé avec StartCoroutine, sinon son code ne s'exécute jamais.
+            // On arrête l'ancienne routine pour ne pas que son timer remette StoredForce à 0 trop tôt.
+            if (_storedForceRoutine != null) StopCoroutine(_storedForceRoutine);
+            _storedForceRoutine = StartCoroutine(KeepSlamForce());
         }
     }
 
@@ -160,8 +173,9 @@ public class PlayerMovement : MonoBehaviour
     private IEnumerator KeepSlamForce()
     {
         StoredForce = _SlamForce;
-        yield return new WaitForSeconds(10f);
+        yield return new WaitForSeconds(_slamForceDuration);
         StoredForce = 0f;
+        _storedForceRoutine = null;
     }
 
     private IEnumerator Dash(Vector3  finalDirection)

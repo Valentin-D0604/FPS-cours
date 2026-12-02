@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class HealthSystem : MonoBehaviour
 {
-    [SerializeField] float MaxHp = 100;
+    [SerializeField] public float MaxHp = 100;
     [SerializeField] public float CurrentHp = 100;
     void Start()
     {

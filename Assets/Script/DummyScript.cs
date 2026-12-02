@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using System.Collections;
 using TMPro;
+using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 public class DummyScript : MonoBehaviour
@@ -9,7 +10,7 @@ public class DummyScript : MonoBehaviour
     [SerializeField] private HealthSystem health;
     [SerializeField] private Canvas Life;
     [SerializeField] private TMP_Text LifeText;
-    
+    [SerializeField] private Slider LifeBar;
     [Header("Customizable Options")]
     public float minTime;
     public float maxTime;
@@ -30,8 +31,18 @@ public class DummyScript : MonoBehaviour
 
     public void UpdateLifeBar()
     {
-        Life.transform.position = this.transform.position;
+
+        LifeBar.maxValue = health.MaxHp;
+        LifeBar.minValue = 0;
+        LifeBar.value = health.CurrentHp;
+        LifeBar.transform.position = new Vector3(this.transform.position.x,this.transform.position.y + 5,this.transform.position.z);
+        LifeText.transform.position = new Vector3(this.transform.position.x,this.transform.position.y + 5,this.transform.position.z);
         LifeText.SetText(health.CurrentHp.ToString());
+        if (health.CurrentHp <= 0)
+        {
+            Destroy(LifeBar);
+            Destroy(LifeText);
+        }
     }
     
     public void Hit()
